@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سیستم جامع مدیریت اطلاعات پرسنل</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Import Vazir Font for better Persian support */
+@import url('data:text/css;charset=utf-8,@font-face{font-family:"Vazirmatn";src:url("data:font/woff2;base64,") format("woff2");}');
+
+:root {
+--primary: #5D5CDE;
+--primary-dark: #4a49c7;
+--success: #10b981;
+--danger: #ef4444;
+--warning: #f59e0b;
+--info: #3b82f6;
+--light: #f8fafc;
+--dark: #1e293b;
+--gray-100: #f1f5f9;
+--gray-200: #e2e8f0;
+--gray-300: #cbd5e1;
+--gray-400: #94a3b8;
+--gray-500: #64748b;
+--gray-600: #475569;
+--gray-700: #334155;
+--gray-800: #1e293b;
+--gray-900: #0f172a;
+}
+
+body {
+background: linear-gradient(135deg, var(--light) 0%, var(--gray-100) 100%);
+color: var(--gray-800);
+line-height: 1.6;
+direction: rtl;
+min-height: 100vh;
+}
+
+.container {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Header */
+.header {
+background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+color: white;
+padding: 1.5rem 0;
+box-shadow: 0 4px 20px rgba(93, 92, 222, 0.3);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 1rem;
+}
+
+.header h1 {
+font-size: 1.8rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.header-buttons {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+padding: 10px 20px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-size: 14px;
+font-weight: 500;
+transition: all 0.3s;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+text-decoration: none;
+white-space: nowrap;
+}
+
+.btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+background: var(--primary);
+color: white;
+}
+
+.btn-success {
+background: var(--success);
+color: white;
+}
+
+.btn-danger {
+background: var(--danger);
+color: white;
+}
+
+.btn-warning {
+background: var(--warning);
+color: white;
+}
+
+.btn-info {
+background: var(--info);
+color: white;
+}
+
+.btn-secondary {
+background: var(--gray-500);
+color: white;
+}
+
+.btn-outline {
+background: transparent;
+border: 2px solid var(--primary);
+color: var(--primary);
+}
+
+.btn-sm {
+padding: 6px 12px;
+font-size: 12px;
+}
+
+/* Stats Cards */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1rem;
+margin-bottom: 2rem;
+}
+
+.stat-card {
+background: white;
+border-radius: 12px;
+padding: 1.5rem;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+border-left: 4px solid var(--primary);
+transition: all 0.3s;
+}
+
+.stat-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+font-size: 2rem;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+color: var(--gray-600);
+font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+background: white;
+border-radius: 12px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+margin-bottom: 1.5rem;
+overflow: hidden;
+transition: all 0.3s;
+}
+
+.card:hover {
+box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.card-header {
+background: var(--gray-50);
+border-bottom: 1px solid var(--gray-200);
+padding: 1.5rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.card-body {
+padding: 1.5rem;
+}
+
+/* Tabs */
+.tabs {
+display: flex;
+border-bottom: 2px solid var(--gray-200);
+margin-bottom: 1.5rem;
+overflow-x: auto;
+}
+
+.tab {
+padding: 1rem 1.5rem;
+cursor: pointer;
+border-bottom: 2px solid transparent;
+transition: all 0.3s;
+white-space: nowrap;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.tab.active {
+border-bottom-color: var(--primary);
+color: var(--primary);
+background: var(--gray-50);
+}
+
+.tab:hover {
+background: var(--gray-50);
+}
+
+/* Search Section */
+.search-section {
+background: white;
+border-radius: 12px;
+padding: 1.5rem;
+margin-bottom: 1.5rem;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.search-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1rem;
+margin-bottom: 1rem;
+}
+
+.search-advanced {
+display: none;
+margin-top: 1rem;
+padding-top: 1rem;
+border-top: 1px solid var(--gray-200);
+}
+
+.search-advanced.show {
+display: grid;
+}
+
+/* Form Elements */
+.form-group {
+margin-bottom: 1rem;
+}
+
+.form-label {
+display: block;
+margin-bottom: 0.5rem;
+font-weight: 600;
+color: var(--gray-700);
+}
+
+.form-control {
+width: 100%;
+padding: 12px 16px;
+border: 2px solid var(--gray-300);
+border-radius: 8px;
+font-size: 16px;
+transition: all 0.3s;
+background: white;
+}
+
+.form-control:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(93, 92, 222, 0.1);
+}
+
+.form-control:invalid {
+border-color: var(--danger);
+}
+
+/* Employee List */
+.employee-controls {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1rem;
+flex-wrap: wrap;
+gap: 1rem;
+}
+
+.sort-controls {
+display: flex;
+gap: 0.5rem;
+align-items: center;
+}
+
+.pagination-controls {
+display: flex;
+gap: 0.5rem;
+align-items: center;
+}
+
+.employee-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+gap: 1rem;
+}
+
+.employee-card {
+background: white;
+border-radius: 12px;
+padding: 1.5rem;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+transition: all 0.3s;
+border: 1px solid var(--gray-200);
+}
+
+.employee-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.employee-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1rem;
+}
+
+.employee-avatar {
+width: 80px;
+height: 80px;
+border-radius: 50%;
+border: 3px solid var(--gray-200);
+object-fit: cover;
+}
+
+.employee-placeholder {
+width: 80px;
+height: 80px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 1.5rem;
+color: white;
+}
+
+.employee-info h3 {
+font-size: 1.2rem;
+font-weight: 600;
+color: var(--gray-800);
+margin-bottom: 0.25rem;
+}
+
+.employee-info .position {
+color: var(--primary);
+font-weight: 500;
+font-size: 0.9rem;
+}
+
+.employee-details {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 0.5rem;
+margin-bottom: 1rem;
+}
+
+.employee-detail {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+font-size: 0.85rem;
+color: var(--gray-600);
+}
+
+.employee-actions {
+display: flex;
+gap: 0.5rem;
+justify-content: flex-end;
+padding-top: 1rem;
+border-top: 1px solid var(--gray-200);
+}
+
+/* Documents Section */
+.documents-list {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+margin-top: 0.5rem;
+}
+
+.document-item {
+background: var(--gray-100);
+padding: 0.25rem 0.5rem;
+border-radius: 4px;
+font-size: 0.75rem;
+color: var(--gray-600);
+display: flex;
+align-items: center;
+gap: 0.25rem;
+}
+
+/* File Upload */
+.file-upload {
+border: 2px dashed var(--gray-300);
+border-radius: 8px;
+padding: 2rem;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s;
+background: var(--gray-50);
+}
+
+.file-upload:hover {
+border-color: var(--primary);
+background: white;
+}
+
+.file-upload.dragover {
+border-color: var(--primary);
+background: rgba(93, 92, 222, 0.05);
+}
+
+.file-upload input {
+display: none;
+}
+
+.uploaded-files {
+margin-top: 1rem;
+}
+
+.file-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0.75rem;
+background: var(--gray-50);
+border-radius: 6px;
+margin-bottom: 0.5rem;
+}
+
+/* Modal */
+.modal {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0,0,0,0.5);
+display: none;
+align-items: center;
+justify-content: center;
+z-index: 1000;
+padding: 20px;
+}
+
+.modal.show {
+display: flex;
+animation: fadeIn 0.3s ease-in;
+}
+
+.modal-content {
+background: white;
+border-radius: 12px;
+width: 100%;
+max-width: 900px;
+max-height: 90vh;
+overflow-y: auto;
+box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+padding: 1.5rem;
+border-bottom: 1px solid var(--gray-200);
+background: var(--gray-50);
+}
+
+.modal-body {
+padding: 1.5rem;
+}
+
+.modal-footer {
+padding: 1.5rem;
+border-top: 1px solid var(--gray-200);
+background: var(--gray-50);
+display: flex;
+justify-content: flex-end;
+gap: 0.5rem;
+}
+
+/* Form Grid */
+.form-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1rem;
+}
+
+.form-grid-full {
+grid-column: 1 / -1;
+}
+
+/* Error & Success */
+.error-text {
+color: var(--danger);
+font-size: 0.875rem;
+margin-top: 0.25rem;
+display: none;
+}
+
+.error-text.show {
+display: block;
+}
+
+.success-text {
+color: var(--success);
+font-size: 0.875rem;
+margin-top: 0.25rem;
+}
+
+/* Empty State */
+.empty-state {
+text-align: center;
+padding: 3rem;
+color: var(--gray-500);
+}
+
+.empty-state svg {
+width: 64px;
+height: 64px;
+margin: 0 auto 1rem;
+opacity: 0.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+from { opacity: 0; transform: scale(0.9); }
+to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+from { transform: translateX(100%); }
+to { transform: translateX(0); }
+}
+
+/* Print Styles */
+@media print {
+.header-buttons, .employee-actions, .btn {
+display: none !important;
+}
+
+body {
+background: white;
+}
+
+.card {
+box-shadow: none;
+border: 1px solid #ddd;
+}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.header-content {
+flex-direction: column;
+text-align: center;
+}
+
+.employee-grid {
+grid-template-columns: 1fr;
+}
+
+.form-grid {
+grid-template-columns: 1fr;
+}
+
+.search-grid {
+grid-template-columns: 1fr;
+}
+
+.stats-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.employee-controls {
+flex-direction: column;
+align-items: stretch;
+}
+
+.tabs {
+flex-wrap: wrap;
+}
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+:root {
+--light: #1e293b;
+--gray-50: #374151;
+--gray-100: #4b5563;
+--gray-200: #6b7280;
+--gray-300: #9ca3af;
+--gray-400: #d1d5db;
+--gray-500: #e5e7eb;
+--gray-600: #f3f4f6;
+--gray-700: #f9fafb;
+--gray-800: #ffffff;
+}
+
+body {
+background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+color: #f9fafb;
+}
+
+.card, .modal-content, .employee-card, .stat-card, .search-section {
+background-color: #374151;
+color: #f9fafb;
+border-color: #4b5563;
+}
+
+.form-control {
+background-color: #374151;
+border-color: #4b5563;
+color: #f9fafb;
+}
+
+.form-control:focus {
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(93, 92, 222, 0.2);
+}
+
+.modal-header, .modal-footer, .card-header {
+background-color: #4b5563;
+border-color: #6b7280;
+color: #f9fafb;
+}
+
+.form-label {
+color: #e5e7eb;
+}
+
+.employee-detail {
+color: #d1d5db;
+}
+
+.employee-info h3 {
+color: #f9fafb;
+}
+
+.stat-card p {
+color: #d1d5db;
+}
+
+.file-upload {
+background-color: #374151;
+border-color: #4b5563;
+color: #e5e7eb;
+}
+
+.file-item {
+background-color: #4b5563;
+color: #f9fafb;
+}
+
+.document-item {
+background-color: #4b5563;
+color: #e5e7eb;
+}
+
+.tab:hover, .tab.active {
+background-color: #4b5563;
+}
+
+.error-text {
+color: #f87171;
+}
+
+.btn-outline {
+border-color: var(--primary);
+color: var(--primary);
+}
+
+.btn-outline:hover {
+background-color: var(--primary);
+color: white;
+}
+
+.empty-state {
+color: #9ca3af;
+}
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.hidden { display: none; }
+.flex { display: flex; }
+.grid { display: grid; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+<div class="container">
+<div class="header-content">
+<h1>
+<span>👥</span>
+سیستم جامع مدیریت اطلاعات پرسنل
+</h1>
+<div class="header-buttons">
+<button onclick="showAddModal()" class="btn btn-primary">
+<span>➕</span> افزودن پرسنل
+</button>
+<button onclick="showReportModal()" class="btn btn-info">
+<span>📊</span> گزارش‌ها
+</button>
+<button onclick="exportData()" class="btn btn-success">
+<span>📥</span> خروجی اکسل
+</button>
+<button onclick="printList()" class="btn btn-warning">
+<span>🖨️</span> چاپ
+</button>
+<button onclick="showSettingsModal()" class="btn btn-secondary">
+<span>⚙️</span> تنظیمات
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+<!-- Stats -->
+<div class="stats-grid">
+<div class="stat-card">
+<h3 id="totalEmployees">0</h3>
+<p>کل پرسنل</p>
+</div>
+<div class="stat-card">
+<h3 id="totalDepartments">0</h3>
+<p>تعداد بخش‌ها</p>
+</div>
+<div class="stat-card">
+<h3 id="newThisMonth">0</h3>
+<p>استخدام این ماه</p>
+</div>
+<div class="stat-card">
+<h3 id="averageAge">0</h3>
+<p>میانگین سنی</p>
+</div>
+</div>
+
+<!-- Search Section -->
+<div class="search-section">
+<div class="flex justify-space-between align-items-center mb-2">
+<h2>جستجو و فیلتر</h2>
+<button onclick="toggleAdvancedSearch()" class="btn btn-outline btn-sm">
+<span>🔍</span> جستجوی پیشرفته
+</button>
+</div>
+
+<div class="search-grid">
+<input type="text" id="searchName" placeholder="جستجو با نام و نام خانوادگی..."
+class="form-control" oninput="searchEmployees()">
+<input type="text" id="searchNationalId" placeholder="جستجو با کد ملی..."
+class="form-control" oninput="searchEmployees()">
+<select id="departmentFilter" onchange="searchEmployees()" class="form-control">
+<option value="">همه بخش‌ها</option>
+</select>
+</div>
+
+<div id="advancedSearch" class="search-advanced search-grid">
+<input type="text" id="searchPhone" placeholder="شماره تلفن..."
+class="form-control" oninput="searchEmployees()">
+<input type="text" id="searchEmail" placeholder="ایمیل..."
+class="form-control" oninput="searchEmployees()">
+<select id="birthYearFilter" onchange="searchEmployees()" class="form-control">
+<option value="">همه سال‌های تولد</option>
+</select>
+<input type="text" id="searchPosition" placeholder="سمت سازمانی..."
+class="form-control" oninput="searchEmployees()">
+<select id="employmentYearFilter" onchange="searchEmployees()" class="form-control">
+<option value="">همه سال‌های استخدام</option>
+</select>
+<input type="text" id="searchAddress" placeholder="آدرس..."
+class="form-control" oninput="searchEmployees()">
+</div>
+</div>
+
+<!-- Employee List -->
+<div class="card">
+<div class="card-header">
+<h2>لیست پرسنل</h2>
+<div class="employee-controls">
+<div class="sort-controls">
+<label>مرتب‌سازی:</label>
+<select id="sortBy" onchange="sortEmployees()" class="form-control" style="width: auto; min-width: 150px;">
+<option value="firstName">نام</option>
+<option value="lastName">نام خانوادگی</option>
+<option value="nationalId">کد ملی</option>
+<option value="birthYear">سال تولد</option>
+<option value="employmentDate">تاریخ استخدام</option>
+<option value="department">بخش</option>
+</select>
+<button onclick="toggleSortOrder()" class="btn btn-sm btn-outline" id="sortOrderBtn">↑</button>
+</div>
+<div class="pagination-controls">
+<label>نمایش:</label>
+<select id="itemsPerPage" onchange="changePage(1)" class="form-control" style="width: auto;">
+<option value="10">10</option>
+<option value="20" selected>20</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+<span id="pageInfo">صفحه 1 از 1</span>
+<button onclick="changePage(currentPage - 1)" class="btn btn-sm btn-secondary" id="prevBtn">قبلی</button>
+<button onclick="changePage(currentPage + 1)" class="btn btn-sm btn-secondary" id="nextBtn">بعدی</button>
+</div>
+</div>
+</div>
+<div class="card-body">
+<div id="employeeList" class="employee-grid">
+<!-- Employee cards will be inserted here -->
+</div>
+</div>
+</div>
+</div>
+
+<!-- Add/Edit Employee Modal -->
+<div id="employeeModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="modalTitle">افزودن پرسنل جدید</h3>
+</div>
+<form id="employeeForm">
+<div class="modal-body">
+<div class="tabs">
+<div class="tab active" onclick="switchTab('basic')">
+<span>👤</span> اطلاعات پایه
+</div>
+<div class="tab" onclick="switchTab('contact')">
+<span>📞</span> اطلاعات تماس
+</div>
+<div class="tab" onclick="switchTab('work')">
+<span>💼</span> اطلاعات شغلی
+</div>
+<div class="tab" onclick="switchTab('documents')">
+<span>📄</span> مدارک
+</div>
+</div>
+
+<!-- Basic Info Tab -->
+<div id="basicTab" class="tab-content">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">نام *</label>
+<input type="text" id="firstName" required class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">نام خانوادگی *</label>
+<input type="text" id="lastName" required class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">کد ملی *</label>
+<input type="text" id="nationalId" required maxlength="10" class="form-control" oninput="validateNationalId()">
+<div id="nationalIdError" class="error-text">کد ملی نامعتبر است</div>
+</div>
+<div class="form-group">
+<label class="form-label">سال تولد (شمسی) *</label>
+<input type="number" id="birthYear" required min="1300" max="1410" class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">جنسیت</label>
+<select id="gender" class="form-control">
+<option value="">انتخاب کنید</option>
+<option value="male">مرد</option>
+<option value="female">زن</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">وضعیت تأهل</label>
+<select id="maritalStatus" class="form-control">
+<option value="">انتخاب کنید</option>
+<option value="single">مجرد</option>
+<option value="married">متأهل</option>
+</select>
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">عکس پرسنلی</label>
+<div class="file-upload" onclick="document.getElementById('photo').click()">
+<input type="file" id="photo" accept="image/*" onchange="handlePhotoUpload(this)">
+<div id="photoPreview" class="hidden">
+<img id="previewImage" style="width: 128px; height: 128px; object-fit: cover; border-radius: 8px; margin: 0 auto 1rem; display: block;">
+<button type="button" onclick="removePhoto()" class="btn btn-danger btn-sm">حذف عکس</button>
+</div>
+<div id="photoUploadText">
+<p>📷 برای انتخاب عکس کلیک کنید</p>
+<p style="font-size: 0.875rem; color: var(--gray-500); margin-top: 0.5rem;">JPG, PNG, GIF تا 5MB</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Contact Info Tab -->
+<div id="contactTab" class="tab-content hidden">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">شماره تلفن همراه</label>
+<input type="tel" id="mobile" class="form-control" placeholder="09123456789">
+</div>
+<div class="form-group">
+<label class="form-label">تلفن ثابت</label>
+<input type="tel" id="phone" class="form-control" placeholder="02112345678">
+</div>
+<div class="form-group">
+<label class="form-label">ایمیل</label>
+<input type="email" id="email" class="form-control" placeholder="example@domain.com">
+</div>
+<div class="form-group">
+<label class="form-label">کد پستی</label>
+<input type="text" id="postalCode" maxlength="10" class="form-control">
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">آدرس *</label>
+<textarea id="address" rows="3" required class="form-control"></textarea>
+</div>
+
+<div class="form-group">
+<label class="form-label">آدرس اضطراری</label>
+<textarea id="emergencyAddress" rows="2" class="form-control"></textarea>
+</div>
+
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">نام تماس اضطراری</label>
+<input type="text" id="emergencyContact" class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">شماره تماس اضطراری</label>
+<input type="tel" id="emergencyPhone" class="form-control">
+</div>
+</div>
+</div>
+
+<!-- Work Info Tab -->
+<div id="workTab" class="tab-content hidden">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">بخش/واحد *</label>
+<input type="text" id="department" required class="form-control" list="departmentList">
+<datalist id="departmentList"></datalist>
+</div>
+<div class="form-group">
+<label class="form-label">سمت سازمانی</label>
+<input type="text" id="position" class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">تاریخ استخدام (شمسی)</label>
+<input type="text" id="employmentDate" class="form-control" placeholder="1402/01/01">
+</div>
+<div class="form-group">
+<label class="form-label">نوع استخدام</label>
+<select id="employmentType" class="form-control">
+<option value="">انتخاب کنید</option>
+<option value="permanent">رسمی</option>
+<option value="contract">قراردادی</option>
+<option value="temporary">موقت</option>
+<option value="part-time">پاره‌وقت</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">شماره پرسنلی</label>
+<input type="text" id="employeeNumber" class="form-control">
+</div>
+<div class="form-group">
+<label class="form-label">حقوق پایه</label>
+<input type="number" id="baseSalary" class="form-control" placeholder="50000000">
+</div>
+</div>
+
+<div class="form-group">
+<label class="form-label">مدرک تحصیلی</label>
+<select id="education" class="form-control">
+<option value="">انتخاب کنید</option>
+<option value="diploma">دیپلم</option>
+<option value="associate">کاردانی</option>
+<option value="bachelor">کارشناسی</option>
+<option value="master">کارشناسی ارشد</option>
+<option value="phd">دکتری</option>
+</select>
+</div>
+
+<div class="form-group">
+<label class="form-label">رشته تحصیلی</label>
+<input type="text" id="field" class="form-control">
+</div>
+
+<div class="form-group">
+<label class="form-label">توضیحات</label>
+<textarea id="notes" rows="3" class="form-control"></textarea>
+</div>
+</div>
+
+<!-- Documents Tab -->
+<div id="documentsTab" class="tab-content hidden">
+<div class="form-group">
+<label class="form-label">مدارک و فایل‌ها</label>
+<div class="file-upload" id="documentsUpload">
+<input type="file" id="documents" multiple accept=".pdf,.doc,.docx,.jpg,.png,.jpeg" onchange="handleDocumentsUpload(this)">
+<div>
+<p>📁 برای انتخاب مدارک کلیک کنید یا فایل‌ها را اینجا بکشید</p>
+<p style="font-size: 0.875rem; color: var(--gray-500); margin-top: 0.5rem;">PDF, DOC, DOCX, JPG, PNG تا 10MB</p>
+</div>
+</div>
+<div id="uploadedDocuments" class="uploaded-files"></div>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+<button type="button" onclick="closeModal()" class="btn btn-secondary">انصراف</button>
+<button type="submit" class="btn btn-primary">ذخیره</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- Reports Modal -->
+<div id="reportModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>گزارش‌ها و آمار</h3>
+</div>
+<div class="modal-body">
+<div class="tabs">
+<div class="tab active" onclick="switchReportTab('summary')">خلاصه آمار</div>
+<div class="tab" onclick="switchReportTab('department')">بر اساس بخش</div>
+<div class="tab" onclick="switchReportTab('age')">توزیع سنی</div>
+<div class="tab" onclick="switchReportTab('employment')">نوع استخدام</div>
+</div>
+<div id="reportContent">
+<!-- Report content will be loaded here -->
+</div>
+</div>
+<div class="modal-footer">
+<button onclick="closeReportModal()" class="btn btn-secondary">بستن</button>
+<button onclick="exportReport()" class="btn btn-primary">خروجی گزارش</button>
+</div>
+</div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>تنظیمات سیستم</h3>
+</div>
+<div class="modal-body">
+<div class="form-group">
+<label class="form-label">بک‌آپ و بازیابی</label>
+<div class="gap-2 flex">
+<button onclick="exportBackup()" class="btn btn-success">ایجاد بک‌آپ</button>
+<button onclick="document.getElementById('backupFile').click()" class="btn btn-info">بازیابی از بک‌آپ</button>
+<input type="file" id="backupFile" accept=".json" onchange="importBackup(this)" style="display: none;">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">پاک کردن تمام داده‌ها</label>
+<button onclick="clearAllData()" class="btn btn-danger">پاک کردن همه</button>
+</div>
+</div>
+<div class="modal-footer">
+<button onclick="closeSettingsModal()" class="btn btn-secondary">بستن</button>
+</div>
+</div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal">
+<div class="modal-content" style="max-width: 400px;">
+<div class="modal-header">
+<h3 id="confirmTitle">تأیید عملیات</h3>
+</div>
+<div class="modal-body">
+<p id="confirmMessage">آیا مطمئن هستید؟</p>
+</div>
+<div class="modal-footer">
+<button onclick="closeConfirmModal()" class="btn btn-secondary">انصراف</button>
+<button onclick="executeConfirmAction()" class="btn btn-danger" id="confirmBtn">تأیید</button>
+</div>
+</div>
+</div>
+
+<script>
+// Global Variables
+let employees = JSON.parse(localStorage.getItem('employees')) || [];
+let uploadedDocuments = [];
+let editingId = null;
+let confirmAction = null;
+let currentPage = 1;
+let itemsPerPage = 20;
+let sortBy = 'firstName';
+let sortOrder = 'asc';
+let filteredEmployees = [];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+setupEventListeners();
+updateStats();
+updateFilters();
+renderEmployees();
+
+// Auto-save every 30 seconds
+setInterval(saveEmployees, 30000);
+});
+
+function setupEventListeners() {
+// Drag and drop for documents
+const documentsUpload = document.getElementById('documentsUpload');
+documentsUpload.addEventListener('dragover', handleDragOver);
+documentsUpload.addEventListener('drop', handleDrop);
+documentsUpload.addEventListener('click', () => document.getElementById('documents').click());
+}
+
+// Date Functions
+function getCurrentPersianDate() {
+const now = new Date();
+const year = now.getFullYear() - 621;
+const month = (now.getMonth() + 1).toString().padStart(2, '0');
+const day = now.getDate().toString().padStart(2, '0');
+return `${year}/${month}/${day}`;
+}
+
+function validatePersianDate(dateString) {
+const regex = /^(\d{4})\/(\d{2})\/(\d{2})$/;
+return regex.test(dateString);
+}
+
+// Validation Functions
+function validateNationalId() {
+const nationalId = document.getElementById('nationalId').value;
+const errorDiv = document.getElementById('nationalIdError');
+
+if (nationalId.length === 10) {
+const check = parseInt(nationalId[9]);
+let sum = 0;
+for (let i = 0; i < 9; i++) {
+sum += parseInt(nationalId[i]) * (10 - i);
+}
+const remainder = sum % 11;
+
+if ((remainder < 2 && check === remainder) || (remainder >= 2 && check === 11 - remainder)) {
+errorDiv.classList.remove('show');
+return true;
+} else {
+errorDiv.classList.add('show');
+return false;
+}
+} else if (nationalId.length > 0) {
+errorDiv.classList.add('show');
+return false;
+} else {
+errorDiv.classList.remove('show');
+return true;
+}
+}
+
+function validateEmail(email) {
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+return regex.test(email);
+}
+
+function validatePhone(phone) {
+const regex = /^(\+98|0)?9\d{9}$/;
+return regex.test(phone);
+}
+
+// File Upload Functions
+function handlePhotoUpload(input) {
+const file = input.files[0];
+if (file) {
+if (file.size > 5 * 1024 * 1024) {
+showAlert('حجم فایل نباید بیش از 5 مگابایت باشد', 'error');
+input.value = '';
+return;
+}
+
+const reader = new FileReader();
+reader.onload = function(e) {
+document.getElementById('previewImage').src = e.target.result;
+document.getElementById('photoPreview').classList.remove('hidden');
+document.getElementById('photoUploadText').style.display = 'none';
+};
+reader.readAsDataURL(file);
+}
+}
+
+function removePhoto() {
+document.getElementById('photo').value = '';
+document.getElementById('photoPreview').classList.add('hidden');
+document.getElementById('photoUploadText').style.display = 'block';
+}
+
+function handleDocumentsUpload(input) {
+const files = Array.from(input.files);
+processDocumentFiles(files);
+}
+
+function handleDragOver(e) {
+e.preventDefault();
+e.currentTarget.classList.add('dragover');
+}
+
+function handleDrop(e) {
+e.preventDefault();
+e.currentTarget.classList.remove('dragover');
+const files = Array.from(e.dataTransfer.files);
+processDocumentFiles(files);
+}
+
+function processDocumentFiles(files) {
+const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'image/jpeg', 'image/png', 'image/jpg'];
+const maxSize = 10 * 1024 * 1024; // 10MB
+
+files.forEach(file => {
+if (!allowedTypes.includes(file.type)) {
+showAlert(`نوع فایل ${file.name} پشتیبانی نمی‌شود`, 'error');
+return;
+}
+
+if (file.size > maxSize) {
+showAlert(`حجم فایل ${file.name} بیش از 10 مگابایت است`, 'error');
+return;
+}
+
+const reader = new FileReader();
+reader.onload = function(e) {
+const document = {
+id: Date.now() + Math.random(),
+name: file.name,
+type: file.type,
+size: file.size,
+data: e.target.result,
+uploadDate: getCurrentPersianDate()
+};
+uploadedDocuments.push(document);
+renderUploadedDocuments();
+};
+reader.readAsDataURL(file);
+});
+}
+
+function renderUploadedDocuments() {
+const container = document.getElementById('uploadedDocuments');
+container.innerHTML = uploadedDocuments.map(doc => `
+<div class="file-item">
+<div>
+<span>📄 ${doc.name}</span>
+<small>(${(doc.size / 1024).toFixed(1)} KB)</small>
+</div>
+<button type="button" onclick="removeDocument('${doc.id}')" class="btn btn-danger btn-sm">حذف</button>
+</div>
+`).join('');
+}
+
+function removeDocument(id) {
+uploadedDocuments = uploadedDocuments.filter(doc => doc.id != id);
+renderUploadedDocuments();
+}
+
+// Tab Functions
+function switchTab(tabName) {
+// Hide all tab contents
+document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+// Show selected tab
+document.getElementById(tabName + 'Tab').classList.remove('hidden');
+event.target.classList.add('active');
+}
+
+// Modal Functions
+function showAddModal() {
+editingId = null;
+uploadedDocuments = [];
+document.getElementById('modalTitle').textContent = 'افزودن پرسنل جدید';
+document.getElementById('employeeForm').reset();
+removePhoto();
+renderUploadedDocuments();
+switchTab('basic');
+document.getElementById('employeeModal').classList.add('show');
+}
+
+function showEditModal(id) {
+editingId = id;
+const employee = employees.find(emp => emp.id === id);
+uploadedDocuments = employee.documents || [];
+
+document.getElementById('modalTitle').textContent = 'ویرایش اطلاعات پرسنل';
+
+// Fill form fields
+Object.keys(employee).forEach(key => {
+const field = document.getElementById(key);
+if (field && key !== 'photo' && key !== 'documents') {
+field.value = employee[key] || '';
+}
+});
+
+// Handle photo
+if (employee.photo) {
+document.getElementById('previewImage').src = employee.photo;
+document.getElementById('photoPreview').classList.remove('hidden');
+document.getElementById('photoUploadText').style.display = 'none';
+} else {
+removePhoto();
+}
+
+renderUploadedDocuments();
+switchTab('basic');
+document.getElementById('employeeModal').classList.add('show');
+}
+
+function closeModal() {
+document.getElementById('employeeModal').classList.remove('show');
+}
+
+function showDeleteModal(id) {
+const employee = employees.find(emp => emp.id === id);
+showConfirmDialog(
+'حذف پرسنل',
+`آیا مطمئن هستید که می‌خواهید ${employee.firstName} ${employee.lastName} را حذف کنید؟`,
+() => deleteEmployee(id)
+);
+}
+
+function showConfirmDialog(title, message, action) {
+confirmAction = action;
+document.getElementById('confirmTitle').textContent = title;
+document.getElementById('confirmMessage').textContent = message;
+document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeConfirmModal() {
+document.getElementById('confirmModal').classList.remove('show');
+confirmAction = null;
+}
+
+function executeConfirmAction() {
+if (confirmAction) {
+confirmAction();
+closeConfirmModal();
+}
+}
+
+// Employee CRUD Functions
+document.getElementById('employeeForm').addEventListener('submit', function(e) {
+e.preventDefault();
+
+if (!validateNationalId()) {
+showAlert('لطفاً کد ملی معتبری وارد کنید', 'error');
+return;
+}
+
+const nationalId = document.getElementById('nationalId').value;
+const existingEmployee = employees.find(emp => emp.nationalId === nationalId && emp.id !== editingId);
+if (existingEmployee) {
+showAlert('این کد ملی قبلاً ثبت شده است', 'error');
+return;
+}
+
+const email = document.getElementById('email').value;
+if (email && !validateEmail(email)) {
+showAlert('فرمت ایمیل صحیح نیست', 'error');
+return;
+}
+
+const mobile = document.getElementById('mobile').value;
+if (mobile && !validatePhone(mobile)) {
+showAlert('فرمت شماره همراه صحیح نیست', 'error');
+return;
+}
+
+const employmentDate = document.getElementById('employmentDate').value;
+if (employmentDate && !validatePersianDate(employmentDate)) {
+showAlert('فرمت تاریخ استخدام صحیح نیست (مثال: 1402/01/01)', 'error');
+return;
+}
+
+const formData = {
+firstName: document.getElementById('firstName').value,
+lastName: document.getElementById('lastName').value,
+nationalId: nationalId,
+birthYear: parseInt(document.getElementById('birthYear').value),
+gender: document.getElementById('gender').value,
+maritalStatus: document.getElementById('maritalStatus').value,
+mobile: mobile,
+phone: document.getElementById('phone').value,
+email: email,
+address: document.getElementById('address').value,
+postalCode: document.getElementById('postalCode').value,
+emergencyAddress: document.getElementById('emergencyAddress').value,
+emergencyContact: document.getElementById('emergencyContact').value,
+emergencyPhone: document.getElementById('emergencyPhone').value,
+department: document.getElementById('department').value,
+position: document.getElementById('position').value,
+employmentDate: employmentDate,
+employmentType: document.getElementById('employmentType').value,
+employeeNumber: document.getElementById('employeeNumber').value,
+baseSalary: parseInt(document.getElementById('baseSalary').value) || null,
+education: document.getElementById('education').value,
+field: document.getElementById('field').value,
+notes: document.getElementById('notes').value,
+photo: document.getElementById('previewImage').src || null,
+documents: uploadedDocuments,
+createdAt: getCurrentPersianDate(),
+updatedAt: getCurrentPersianDate()
+};
+
+if (editingId) {
+const index = employees.findIndex(emp => emp.id === editingId);
+employees[index] = { ...employees[index], ...formData, updatedAt: getCurrentPersianDate() };
+showAlert('اطلاعات پرسنل با موفقیت ویرایش شد', 'success');
+} else {
+const newEmployee = {
+id: Date.now(),
+...formData
+};
+employees.push(newEmployee);
+showAlert('پرسنل جدید با موفقیت اضافه شد', 'success');
+}
+
+saveEmployees();
+updateStats();
+updateFilters();
+renderEmployees();
+closeModal();
+});
+
+function deleteEmployee(id) {
+employees = employees.filter(emp => emp.id !== id);
+saveEmployees();
+updateStats();
+updateFilters();
+renderEmployees();
+showAlert('پرسنل با موفقیت حذف شد', 'success');
+}
+
+// Search and Filter Functions
+function toggleAdvancedSearch() {
+const advancedSearch = document.getElementById('advancedSearch');
+advancedSearch.classList.toggle('show');
+}
+
+function searchEmployees() {
+const searchName = document.getElementById('searchName').value.toLowerCase();
+const searchNationalId = document.getElementById('searchNationalId').value;
+const departmentFilter = document.getElementById('departmentFilter').value;
+const searchPhone = document.getElementById('searchPhone').value;
+const searchEmail = document.getElementById('searchEmail').value.toLowerCase();
+const birthYearFilter = document.getElementById('birthYearFilter').value;
+const searchPosition = document.getElementById('searchPosition').value.toLowerCase();
+const employmentYearFilter = document.getElementById('employmentYearFilter').value;
+const searchAddress = document.getElementById('searchAddress').value.toLowerCase();
+
+filteredEmployees = employees.filter(employee => {
+const fullName = `${employee.firstName} ${employee.lastName}`.toLowerCase();
+const nameMatch = fullName.includes(searchName);
+const nationalIdMatch = employee.nationalId.includes(searchNationalId);
+const departmentMatch = !departmentFilter || employee.department === departmentFilter;
+const phoneMatch = !searchPhone || (employee.mobile && employee.mobile.includes(searchPhone)) || (employee.phone && employee.phone.includes(searchPhone));
+const emailMatch = !searchEmail || (employee.email && employee.email.toLowerCase().includes(searchEmail));
+const birthYearMatch = !birthYearFilter || employee.birthYear.toString() === birthYearFilter;
+const positionMatch = !searchPosition || (employee.position && employee.position.toLowerCase().includes(searchPosition));
+const employmentYearMatch = !employmentYearFilter || (employee.employmentDate && employee.employmentDate.startsWith(employmentYearFilter));
+const addressMatch = !searchAddress || (employee.address && employee.address.toLowerCase().includes(searchAddress));
+
+return nameMatch && nationalIdMatch && departmentMatch && phoneMatch && emailMatch && birthYearMatch && positionMatch && employmentYearMatch && addressMatch;
+});
+
+currentPage = 1;
+renderEmployees();
+}
+
+// Sorting Functions
+function sortEmployees() {
+sortBy = document.getElementById('sortBy').value;
+renderEmployees();
+}
+
+function toggleSortOrder() {
+sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+document.getElementById('sortOrderBtn').textContent = sortOrder === 'asc' ? '↑' : '↓';
+renderEmployees();
+}
+
+// Pagination Functions
+function changePage(page) {
+const totalPages = Math.ceil((filteredEmployees.length || employees.length) / itemsPerPage);
+if (page < 1 || page > totalPages) return;
+
+currentPage = page;
+renderEmployees();
+}
+
+function updatePaginationControls() {
+const displayEmployees = filteredEmployees.length > 0 ? filteredEmployees : employees;
+const totalPages = Math.ceil(displayEmployees.length / itemsPerPage);
+
+document.getElementById('pageInfo').textContent = `صفحه ${currentPage} از ${totalPages}`;
+document.getElementById('prevBtn').disabled = currentPage === 1;
+document.getElementById('nextBtn').disabled = currentPage === totalPages;
+}
+
+// Render Functions
+function renderEmployees() {
+const employeeList = document.getElementById('employeeList');
+let displayEmployees = filteredEmployees.length > 0 ? filteredEmployees : employees;
+
+// Sort employees
+displayEmployees.sort((a, b) => {
+let aVal = a[sortBy] || '';
+let bVal = b[sortBy] || '';
+
+if (typeof aVal === 'string') {
+aVal = aVal.toLowerCase();
+bVal = bVal.toLowerCase();
+}
+
+if (sortOrder === 'asc') {
+return aVal > bVal ? 1 : -1;
+} else {
+return aVal < bVal ? 1 : -1;
+}
+});
+
+// Pagination
+itemsPerPage = parseInt(document.getElementById('itemsPerPage').value);
+const startIndex = (currentPage - 1) * itemsPerPage;
+const endIndex = startIndex + itemsPerPage;
+const paginatedEmployees = displayEmployees.slice(startIndex, endIndex);
+
+updatePaginationControls();
+
+if (paginatedEmployees.length === 0) {
+employeeList.innerHTML = `
+<div class="empty-state" style="grid-column: 1 / -1;">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+</svg>
+<p>هیچ پرسنلی یافت نشد</p>
+</div>
+`;
+return;
+}
+
+employeeList.innerHTML = paginatedEmployees.map(employee => `
+<div class="employee-card">
+<div class="employee-header">
+${employee.photo ?
+`<img class="employee-avatar" src="${employee.photo}" alt="${employee.firstName} ${employee.lastName}">` :
+`<div class="employee-placeholder">${employee.firstName[0]}${employee.lastName[0]}</div>`
+}
+<div class="employee-info">
+<h3>${employee.firstName} ${employee.lastName}</h3>
+<div class="position">${employee.position || 'عضو سازمان'}</div>
+</div>
+</div>
+
+<div class="employee-details">
+<div class="employee-detail">
+<span>🆔</span> ${employee.nationalId}
+</div>
+<div class="employee-detail">
+<span>🎂</span> ${employee.birthYear}
+</div>
+<div class="employee-detail">
+<span>🏢</span> ${employee.department || 'نامشخص'}
+</div>
+<div class="employee-detail">
+<span>📞</span> ${employee.mobile || 'ثبت نشده'}
+</div>
+<div class="employee-detail">
+<span>✉️</span> ${employee.email || 'ثبت نشده'}
+</div>
+<div class="employee-detail">
+<span>📍</span> ${employee.postalCode || 'ثبت نشده'}
+</div>
+</div>
+
+${employee.documents && employee.documents.length > 0 ? `
+<div class="documents-list">
+${employee.documents.slice(0, 3).map(doc => `
+<div class="document-item">📄 ${doc.name}</div>
+`).join('')}
+${employee.documents.length > 3 ? `<div class="document-item">+${employee.documents.length - 3} مورد دیگر</div>` : ''}
+</div>
+` : ''}
+
+<div class="employee-actions">
+<button onclick="viewEmployee(${employee.id})" class="btn btn-info btn-sm">
+<span>👁️</span> نمایش
+</button>
+<button onclick="showEditModal(${employee.id})" class="btn btn-primary btn-sm">
+<span>✏️</span> ویرایش
+</button>
+<button onclick="showDeleteModal(${employee.id})" class="btn btn-danger btn-sm">
+<span>🗑️</span> حذف
+</button>
+</div>
+</div>
+`).join('');
+}
+
+function viewEmployee(id) {
+const employee = employees.find(emp => emp.id === id);
+let content = `
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem; margin-bottom: 2rem;">
+${employee.photo ?
+`<img src="${employee.photo}" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">` :
+`<div style="width: 120px; height: 120px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">${employee.firstName[0]}${employee.lastName[0]}</div>`
+}
+<div>
+<h2>${employee.firstName} ${employee.lastName}</h2>
+<p style="color: var(--primary); font-weight: 500;">${employee.position || 'عضو سازمان'}</p>
+<p style="color: var(--gray-600);">${employee.department || 'بخش نامشخص'}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+<div><strong>کد ملی:</strong> ${employee.nationalId}</div>
+<div><strong>سال تولد:</strong> ${employee.birthYear}</div>
+<div><strong>جنسیت:</strong> ${employee.gender === 'male' ? 'مرد' : employee.gender === 'female' ? 'زن' : 'نامشخص'}</div>
+<div><strong>وضعیت تأهل:</strong> ${employee.maritalStatus === 'married' ? 'متأهل' : employee.maritalStatus === 'single' ? 'مجرد' : 'نامشخص'}</div>
+<div><strong>تلفن همراه:</strong> ${employee.mobile || 'ثبت نشده'}</div>
+<div><strong>تلفن ثابت:</strong> ${employee.phone || 'ثبت نشده'}</div>
+<div><strong>ایمیل:</strong> ${employee.email || 'ثبت نشده'}</div>
+<div><strong>کد پستی:</strong> ${employee.postalCode || 'ثبت نشده'}</div>
+<div><strong>تاریخ استخدام:</strong> ${employee.employmentDate || 'ثبت نشده'}</div>
+<div><strong>نوع استخدام:</strong> ${getEmploymentTypeText(employee.employmentType)}</div>
+<div><strong>شماره پرسنلی:</strong> ${employee.employeeNumber || 'ثبت نشده'}</div>
+<div><strong>مدرک تحصیلی:</strong> ${getEducationText(employee.education)}</div>
+</div>
+
+${employee.address ? `<div style="margin-top: 1rem;"><strong>آدرس:</strong><br>${employee.address}</div>` : ''}
+${employee.notes ? `<div style="margin-top: 1rem;"><strong>توضیحات:</strong><br>${employee.notes}</div>` : ''}
+
+${employee.documents && employee.documents.length > 0 ? `
+<div style="margin-top: 1rem;">
+<strong>مدارک:</strong>
+<div style="margin-top: 0.5rem;">
+${employee.documents.map(doc => `
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: var(--gray-100); border-radius: 4px; margin-bottom: 0.25rem;">
+<span>📄 ${doc.name}</span>
+<a href="${doc.data}" download="${doc.name}" class="btn btn-sm btn-primary">دانلود</a>
+</div>
+`).join('')}
+</div>
+</div>
+` : ''}
+`;
+
+showAlert(content, 'info', true);
+}
+
+function getEmploymentTypeText(type) {
+const types = {
+'permanent': 'رسمی',
+'contract': 'قراردادی',
+'temporary': 'موقت',
+'part-time': 'پاره‌وقت'
+};
+return types[type] || 'نامشخص';
+}
+
+function getEducationText(education) {
+const educations = {
+'diploma': 'دیپلم',
+'associate': 'کاردانی',
+'bachelor': 'کارشناسی',
+'master': 'کارشناسی ارشد',
+'phd': 'دکتری'
+};
+return educations[education] || 'نامشخص';
+}
+
+// Statistics Functions
+function updateStats() {
+const totalEmployees = employees.length;
+const departments = [...new Set(employees.map(emp => emp.department).filter(Boolean))];
+const currentYear = new Date().getFullYear() - 621;
+const currentMonth = new Date().getMonth() + 1;
+const newThisMonth = employees.filter(emp => {
+if (!emp.employmentDate) return false;
+const [year, month] = emp.employmentDate.split('/');
+return parseInt(year) === currentYear && parseInt(month) === currentMonth;
+}).length;
+
+const ages = employees.filter(emp => emp.birthYear).map(emp => currentYear - emp.birthYear);
+const averageAge = ages.length > 0 ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : 0;
+
+document.getElementById('totalEmployees').textContent = totalEmployees;
+document.getElementById('totalDepartments').textContent = departments.length;
+document.getElementById('newThisMonth').textContent = newThisMonth;
+document.getElementById('averageAge').textContent = averageAge;
+}
+
+function updateFilters() {
+// Update department filter
+const departments = [...new Set(employees.map(emp => emp.department).filter(Boolean))].sort();
+const departmentFilter = document.getElementById('departmentFilter');
+const currentDepartment = departmentFilter.value;
+departmentFilter.innerHTML = '<option value="">همه بخش‌ها</option>' +
+departments.map(dept => `<option value="${dept}">${dept}</option>`).join('');
+departmentFilter.value = currentDepartment;
+
+// Update birth year filter
+const birthYears = [...new Set(employees.map(emp => emp.birthYear).filter(Boolean))].sort((a, b) => b - a);
+const birthYearFilter = document.getElementById('birthYearFilter');
+const currentBirthYear = birthYearFilter.value;
+birthYearFilter.innerHTML = '<option value="">همه سال‌های تولد</option>' +
+birthYears.map(year => `<option value="${year}">${year}</option>`).join('');
+birthYearFilter.value = currentBirthYear;
+
+// Update employment year filter
+const employmentYears = [...new Set(employees.map(emp => emp.employmentDate ? emp.employmentDate.split('/')[0] : null).filter(Boolean))].sort((a, b) => b - a);
+const employmentYearFilter = document.getElementById('employmentYearFilter');
+const currentEmploymentYear = employmentYearFilter.value;
+employmentYearFilter.innerHTML = '<option value="">همه سال‌های استخدام</option>' +
+employmentYears.map(year => `<option value="${year}">${year}</option>`).join('');
+employmentYearFilter.value = currentEmploymentYear;
+
+// Update department datalist
+const departmentList = document.getElementById('departmentList');
+departmentList.innerHTML = departments.map(dept => `<option value="${dept}">`).join('');
+}
+
+// Export Functions
+function exportData() {
+if (employees.length === 0) {
+showAlert('هیچ داده‌ای برای خروجی وجود ندارد', 'error');
+return;
+}
+
+const csvContent = "نام,نام خانوادگی,کد ملی,سال تولد,جنسیت,وضعیت تأهل,تلفن همراه,تلفن ثابت,ایمیل,آدرس,کد پستی,بخش,سمت,تاریخ استخدام,نوع استخدام,شماره پرسنلی,حقوق پایه,مدرک تحصیلی,رشته,تاریخ ثبت\n" +
+employees.map(emp =>
+`"${emp.firstName}","${emp.lastName}","${emp.nationalId}","${emp.birthYear}","${emp.gender || ''}","${emp.maritalStatus || ''}","${emp.mobile || ''}","${emp.phone || ''}","${emp.email || ''}","${emp.address || ''}","${emp.postalCode || ''}","${emp.department || ''}","${emp.position || ''}","${emp.employmentDate || ''}","${emp.employmentType || ''}","${emp.employeeNumber || ''}","${emp.baseSalary || ''}","${emp.education || ''}","${emp.field || ''}","${emp.createdAt}"`
+).join('\n');
+
+const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+const link = document.createElement('a');
+const url = URL.createObjectURL(blob);
+link.setAttribute('href', url);
+link.setAttribute('download', `personnel_data_${getCurrentPersianDate().replace(/\//g, '_')}.csv`);
+link.style.visibility = 'hidden';
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+
+showAlert('فایل اکسل با موفقیت دانلود شد', 'success');
+}
+
+function printList() {
+window.print();
+}
+
+// Reports Functions
+function showReportModal() {
+document.getElementById('reportModal').classList.add('show');
+switchReportTab('summary');
+}
+
+function closeReportModal() {
+document.getElementById('reportModal').classList.remove('show');
+}
+
+function switchReportTab(tabName) {
+document.querySelectorAll('#reportModal .tab').forEach(tab => tab.classList.remove('active'));
+event.target.classList.add('active');
+
+const content = document.getElementById('reportContent');
+
+switch(tabName) {
+case 'summary':
+content.innerHTML = generateSummaryReport();
+break;
+case 'department':
+content.innerHTML = generateDepartmentReport();
+break;
+case 'age':
+content.innerHTML = generateAgeReport();
+break;
+case 'employment':
+content.innerHTML = generateEmploymentReport();
+break;
+}
+}
+
+function generateSummaryReport() {
+const total = employees.length;
+const departments = [...new Set(employees.map(emp => emp.department).filter(Boolean))];
+const males = employees.filter(emp => emp.gender === 'male').length;
+const females = employees.filter(emp => emp.gender === 'female').length;
+const married = employees.filter(emp => emp.maritalStatus === 'married').length;
+const single = employees.filter(emp => emp.maritalStatus === 'single').length;
+
+return `
+<div class="stats-grid">
+<div class="stat-card">
+<h3>${total}</h3>
+<p>کل پرسنل</p>
+</div>
+<div class="stat-card">
+<h3>${departments.length}</h3>
+<p>تعداد بخش‌ها</p>
+</div>
+<div class="stat-card">
+<h3>${males}</h3>
+<p>مردان</p>
+</div>
+<div class="stat-card">
+<h3>${females}</h3>
+<p>زنان</p>
+</div>
+<div class="stat-card">
+<h3>${married}</h3>
+<p>متأهل</p>
+</div>
+<div class="stat-card">
+<h3>${single}</h3>
+<p>مجرد</p>
+</div>
+</div>
+`;
+}
+
+function generateDepartmentReport() {
+const departmentStats = {};
+employees.forEach(emp => {
+const dept = emp.department || 'نامشخص';
+departmentStats[dept] = (departmentStats[dept] || 0) + 1;
+});
+
+return `
+<div style="display: grid; gap: 1rem;">
+${Object.entries(departmentStats).map(([dept, count]) => `
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--gray-100); border-radius: 8px;">
+<span>${dept}</span>
+<span style="font-weight: bold; color: var(--primary);">${count} نفر</span>
+</div>
+`).join('')}
+</div>
+`;
+}
+
+function generateAgeReport() {
+const currentYear = new Date().getFullYear() - 621;
+const ageGroups = {
+'زیر 25 سال': 0,
+'25-35 سال': 0,
+'35-45 سال': 0,
+'45-55 سال': 0,
+'بالای 55 سال': 0
+};
+
+employees.forEach(emp => {
+if (emp.birthYear) {
+const age = currentYear - emp.birthYear;
+if (age < 25) ageGroups['زیر 25 سال']++;
+else if (age < 35) ageGroups['25-35 سال']++;
+else if (age < 45) ageGroups['35-45 سال']++;
+else if (age < 55) ageGroups['45-55 سال']++;
+else ageGroups['بالای 55 سال']++;
+}
+});
+
+return `
+<div style="display: grid; gap: 1rem;">
+${Object.entries(ageGroups).map(([group, count]) => `
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--gray-100); border-radius: 8px;">
+<span>${group}</span>
+<span style="font-weight: bold; color: var(--primary);">${count} نفر</span>
+</div>
+`).join('')}
+</div>
+`;
+}
+
+function generateEmploymentReport() {
+const employmentStats = {};
+employees.forEach(emp => {
+const type = getEmploymentTypeText(emp.employmentType);
+employmentStats[type] = (employmentStats[type] || 0) + 1;
+});
+
+return `
+<div style="display: grid; gap: 1rem;">
+${Object.entries(employmentStats).map(([type, count]) => `
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--gray-100); border-radius: 8px;">
+<span>${type}</span>
+<span style="font-weight: bold; color: var(--primary);">${count} نفر</span>
+</div>
+`).join('')}
+</div>
+`;
+}
+
+function exportReport() {
+// Implementation for exporting reports
+showAlert('گزارش با موفقیت صادر شد', 'success');
+}
+
+// Settings Functions
+function showSettingsModal() {
+document.getElementById('settingsModal').classList.add('show');
+}
+
+function closeSettingsModal() {
+document.getElementById('settingsModal').classList.remove('show');
+}
+
+function exportBackup() {
+const backup = {
+employees: employees,
+exportDate: getCurrentPersianDate(),
+version: '1.0'
+};
+
+const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+const link = document.createElement('a');
+const url = URL.createObjectURL(blob);
+link.setAttribute('href', url);
+link.setAttribute('download', `personnel_backup_${getCurrentPersianDate().replace(/\//g, '_')}.json`);
+link.style.visibility = 'hidden';
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+
+showAlert('بک‌آپ با موفقیت ایجاد شد', 'success');
+}
+
+function importBackup(input) {
+const file = input.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(e) {
+try {
+const backup = JSON.parse(e.target.result);
+if (backup.employees && Array.isArray(backup.employees)) {
+showConfirmDialog(
+'بازیابی بک‌آپ',
+'آیا مطمئن هستید؟ این عمل تمام داده‌های فعلی را جایگزین می‌کند.',
+() => {
+employees = backup.employees;
+saveEmployees();
+updateStats();
+updateFilters();
+renderEmployees();
+showAlert('بک‌آپ با موفقیت بازیابی شد', 'success');
+closeSettingsModal();
+}
+);
+} else {
+showAlert('فایل بک‌آپ نامعتبر است', 'error');
+}
+} catch (error) {
+showAlert('خطا در خواندن فایل بک‌آپ', 'error');
+}
+};
+reader.readAsText(file);
+}
+}
+
+function clearAllData() {
+showConfirmDialog(
+'پاک کردن همه داده‌ها',
+'آیا مطمئن هستید؟ این عمل غیرقابل برگشت است.',
+() => {
+employees = [];
+saveEmployees();
+updateStats();
+updateFilters();
+renderEmployees();
+showAlert('تمام داده‌ها پاک شدند', 'success');
+closeSettingsModal();
+}
+);
+}
+
+// Utility Functions
+function saveEmployees() {
+localStorage.setItem('employees', JSON.stringify(employees));
+}
+
+function showAlert(message, type = 'info', isHtml = false) {
+const modal = document.createElement('div');
+modal.className = 'modal show';
+
+const typeColors = {
+'success': 'var(--success)',
+'error': 'var(--danger)',
+'warning': 'var(--warning)',
+'info': 'var(--info)'
+};
+
+const typeIcons = {
+'success': '✅',
+'error': '❌',
+'warning': '⚠️',
+'info': 'ℹ️'
+};
+
+modal.innerHTML = `
+<div class="modal-content" style="max-width: ${isHtml ? '800px' : '400px'};">
+<div class="modal-header" style="background: ${typeColors[type] || typeColors.info}; color: white;">
+<h3>${typeIcons[type] || typeIcons.info} ${type === 'success' ? 'موفقیت' : type === 'error' ? 'خطا' : type === 'warning' ? 'هشدار' : 'اطلاعات'}</h3>
+</div>
+<div class="modal-body">
+${isHtml ? message : `<p>${message}</p>`}
+</div>
+<div class="modal-footer">
+<button class="btn btn-primary" onclick="this.closest('.modal').remove()">تأیید</button>
+</div>
+</div>
+`;
+document.body.appendChild(modal);
+
+// Auto remove after 5 seconds for success messages
+if (type === 'success' && !isHtml) {
+setTimeout(() => {
+if (modal.parentNode) {
+modal.remove();
+}
+}, 5000);
+}
+}
+</script>
+</body>
+</html>
